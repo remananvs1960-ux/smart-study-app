@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Study AI Creator v2</title>
+<style>
+body{font-family:Arial;background:#eef7ff;margin:0;text-align:center}
+header{background:#0078d7;color:white;padding:15px}
+.card{background:white;max-width:1000px;margin:20px auto;padding:20px;border-radius:12px}
+button{padding:10px 16px;margin:5px;border:none;border-radius:8px;background:#0078d7;color:white;cursor:pointer}
+input,textarea{padding:8px;margin:5px;width:80%}
+.page{display:none}
+.poll{border:1px solid #ccc;padding:10px;margin:10px;border-radius:8px;text-align:left}
+</style>
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+ document.getElementById(id).style.display='block';
+}
+window.onload=function(){show('home');}
+
+function openTool(tool){
+ document.getElementById('toolName').innerText=tool;
+ document.getElementById('selectedTool').value=tool;
+ show('creator');
+}
+
+function generateContent(){
+ let tool=document.getElementById('selectedTool').value;
+ let topic=document.getElementById('topic').value || 'Topic';
+
+ if(tool==='Poll'){
+   show('pollCreator');
+   return;
+ }
+
+ document.getElementById('output').value =
+ tool + " created for: " + topic + "\n\nGenerated content example.";
+}
+
+function publishPoll(){
+ let q=document.getElementById('pollQuestion').value;
+ let a=document.getElementById('op1').value;
+ let b=document.getElementById('op2').value;
+ let c=document.getElementById('op3').value;
+ let d=document.getElementById('op4').value;
+
+ if(!q) return alert('Enter a question');
+
+ let poll=document.createElement('div');
+ poll.className='poll';
+ poll.innerHTML=
+ "<h3>📊 "+q+"</h3>"+
+ "<label><input type='radio' name='p"+Date.now()+"'> "+a+"</label><br>"+
+ "<label><input type='radio' name='p"+Date.now()+"'> "+b+"</label><br>"+
+ "<label><input type='radio' name='p"+Date.now()+"'> "+c+"</label><br>"+
+ "<label><input type='radio' name='p"+Date.now()+"'> "+d+"</label><br>";
+
+ document.getElementById('publishedPolls').prepend(poll);
+
+ document.getElementById('pollQuestion').value='';
+ document.getElementById('op1').value='';
+ document.getElementById('op2').value='';
+ document.getElementById('op3').value='';
+ document.getElementById('op4').value='';
+
+ show('home');
+}
+</script>
+</head>
+<body>
+
+<header><h1>📚 Smart Study AI Creator</h1></header>
+
+<div id="home" class="page card">
+<h2>🏠 Home</h2>
+<button onclick="show('ai')">🤖 AI Mode</button>
+
+<h2>Published Polls</h2>
+<div id="publishedPolls">
+<p>No polls yet. Create one in AI Mode.</p>
+</div>
+</div>
+
+<div id="ai" class="page card">
+<h2>🤖 AI Mode</h2>
+<button onclick="openTool('Poll')">🗳️ Create Poll</button>
+<button onclick="openTool('Notes')">📝 Create Notes</button>
+<button onclick="openTool('Lecture')">🎓 Create Lecture</button>
+<button onclick="openTool('Quiz')">❓ Create Quiz</button>
+<button onclick="openTool('Flashcards')">🃏 Create Flashcards</button>
+<br><br>
+<button onclick="show('home')">Home</button>
+</div>
+
+<div id="creator" class="page card">
+<h2 id="toolName"></h2>
+<input id="topic" placeholder="Enter Topic"><br>
+<input type="hidden" id="selectedTool">
+<button onclick="generateContent()">Generate</button>
+<button onclick="show('ai')">Back</button>
+<br><br>
+<textarea id="output" rows="10"></textarea>
+</div>
+
+<div id="pollCreator" class="page card">
+<h2>🗳️ Create Poll</h2>
+<input id="pollQuestion" placeholder="Poll Question"><br>
+<input id="op1" placeholder="Option 1"><br>
+<input id="op2" placeholder="Option 2"><br>
+<input id="op3" placeholder="Option 3"><br>
+<input id="op4" placeholder="Option 4"><br>
+
+<button onclick="publishPoll()">Publish Poll To Home Page</button>
+<button onclick="show('ai')">Back</button>
+</div>
+
+</body>
+</html>
